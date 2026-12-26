@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloom Valley</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🌸</text></svg>" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <!-- Song: to change it, replace SONG_ID with the part after youtu.be/ in your link -->
+    <style>
+      #song-btn, #song-box button { font: 600 14px/1 'Manrope', system-ui, sans-serif; color: #fff; cursor: pointer; border: 1px solid rgba(255,255,255,.45); background: rgba(20,30,30,.55); border-radius: 999px; min-height: 40px; padding: 0 16px; }
+      #song-btn, #song-box { position: fixed; right: 16px; top: 80px; z-index: 10; }
+      #song-box { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+      #song-box iframe { width: 200px; height: 200px; border: 0; border-radius: 12px; background: #000; }
+      body.song-reel #song-btn, body.song-reel #song-box { top: auto; bottom: 16px; }
+      [hidden] { display: none !important; }
+    </style>
+    <button id="song-btn" type="button">♫ Play song</button>
+    <div id="song-box" hidden><button type="button">✕ Stop song</button></div>
+    <script>
+      (function () {
+        var SONG_ID = 'Xp3h57h9Pzk';
+        var q = new URLSearchParams(location.search);
+        var btn = document.getElementById('song-btn'), box = document.getElementById('song-box');
+        if (q.has('render')) { btn.hidden = true; return; }
+        if (q.has('reel')) document.body.classList.add('song-reel');
+        btn.addEventListener('click', function () {
+          var f = document.createElement('iframe');
+          f.src = 'https://www.youtube.com/embed/' + SONG_ID + '?autoplay=1&loop=1&playlist=' + SONG_ID + '&playsinline=1';
+          f.allow = 'autoplay; encrypted-media';
+          f.referrerPolicy = 'strict-origin-when-cross-origin';
+          f.title = 'Song player';
+          box.appendChild(f); box.hidden = false; btn.hidden = true;
+        });
+        box.querySelector('button').addEventListener('click', function () {
+          box.querySelector('iframe').remove(); box.hidden = true; btn.hidden = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
